@@ -87,7 +87,7 @@ Five SQL analyses were developed:
 4. Payment success rate by payment method.
 5. New versus returning customers by month.
 
-Query files are available in the `sql/` directory. Their interpretations are documented in `docs/sql_analysis_interpretation.md`.
+Query files are available in the `sql/` directory. Their interpretations are documented in `docs/sql_analysis_interpretations.md`.
 
 ## Data Quality
 
@@ -114,21 +114,41 @@ Additional project documentation is available in the `docs/` directory:
 
 ## Running the Project
 
-The project uses environment variables for database connection details. Create a local `.env` file using `.env.example` as a guide. Never commit database credentials or secrets.
+### 1. Configure the environment
 
-Install the required Python packages:
+Create a local `.env` file using `.env.example` as a guide.
+
+Add the required source and warehouse database connection details. Never commit database credentials or secrets.
+
+### 2. Install Python dependencies
 
 ```bash
-pip install -r requirements.txt
+pip install pandas sqlalchemy psycopg2-binary python-dotenv
 ```
 
-Run the incremental pipeline from the project root:
+Install the dbt PostgreSQL adapter:
+
+```bash
+pip install dbt-postgres
+```
+
+### 3. Run the Python pipeline
+
+From the project root:
 
 ```bash
 python -m src.load.incremental_load
 ```
 
-Run dbt commands from the dbt project directory:
+### 4. Run dbt
+
+Move into the dbt project directory:
+
+```bash
+cd dbt/retail_dbt
+```
+
+Run:
 
 ```bash
 dbt debug
@@ -138,7 +158,7 @@ dbt test
 
 ## Project Status
 
-The main data pipeline, dbt transformations, data quality tests, and five SQL analyses have been implemented and tested. Final repository review, submission preparation, and project demonstration remain.
+The main data pipeline, dbt transformations, data quality tests, and five SQL analyses have been implemented and tested. Final demonstration recording and submission preparation are the remaining activities.
 
 ## Author
 
