@@ -1,0 +1,6 @@
+status,description
+pending,Order received but not yet processed
+processing,Order is being prepared
+shipped,Order has been dispatched
+delivered,Order has reached the customer
+cancelled,Order was cancelled
